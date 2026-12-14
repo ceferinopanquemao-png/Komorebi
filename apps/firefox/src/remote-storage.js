@@ -37,7 +37,7 @@ async function readJSON(response) {
 }
 
 export class RemoteObjectStorage {
-  constructor(config, fetcher = (...args) => globalThis.fetch(...args)) {
+  constructor(config, fetcher = (...args) => (globalThis.komorebiPlatform?.remoteFetch || globalThis.fetch)(...args)) {
     this.config = validateRemote(config);
     this.label = providerLabel(this.config);
     this.fetcher = fetcher;

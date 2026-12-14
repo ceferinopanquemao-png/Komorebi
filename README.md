@@ -42,3 +42,7 @@ The SaaS/cloud deployment was studied but has not been implemented; no SaaS back
 This source repository excludes generated installers, extension packages, build output, dependency folders, credentials, and journal data. Rebuild distributable files locally using the included lockfiles and scripts. Test code contains synthetic examples only.
 
 Independent implementations; Typora is not bundled. The repository retains its existing GPLv3 LICENSE. Application directories retain their original license files and third-party notices.
+
+## Android application
+
+The [Android app](apps/android/README.md) shares the Firefox editor/encryption/sync core, with native private storage, a small consent-managed AdMob banner and an optional one-time Google Play ad-free purchase. See the [Play publication guide](apps/android/docs/GOOGLE_PLAY.md), [purchase service](apps/android/docs/PURCHASE_SERVICE.md) and [399 CZK pricing evaluation](apps/android/docs/MONETIZATION.md).

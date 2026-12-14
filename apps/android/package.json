@@ -1,0 +1,36 @@
+{
+  "name": "komorebi-android",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5175",
+    "build": "vite build",
+    "sync": "npm run build && cap sync android",
+    "android": "npm run sync && cap open android",
+    "test": "node --test test/*.test.js",
+    "apk": "npm run sync && cd android && ./gradlew assembleDebug",
+    "bundle": "npm run sync && cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/preferences": "^8.0.0",
+    "@noble/hashes": "^1.8.0",
+    "@tiptap/core": "^2.11.5",
+    "@tiptap/starter-kit": "^2.11.5",
+    "@tiptap/extension-placeholder": "^2.11.5",
+    "aws4fetch": "^1.0.20",
+    "dompurify": "^3.4.18",
+    "lucide": "^0.468.0",
+    "marked": "^15.0.7",
+    "turndown": "^7.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.1",
+    "vite": "^6.4.6",
+    "fake-indexeddb": "^6.2.8"
+  }
+}

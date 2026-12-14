@@ -83,6 +83,7 @@ export function hostPermission(config) {
 }
 export async function permission(config) {
   config = validateRemote(config);
+  if (globalThis.komorebiPlatform?.requestRemotePermission) await globalThis.komorebiPlatform.requestRemotePermission(config.url);
   if (globalThis.browser?.permissions) {
     const request = {origins: [hostPermission(config)], data_collection: ['authenticationInfo', 'personalCommunications']};
     // Must be called directly from the user's submit handler, before other asynchronous work.
